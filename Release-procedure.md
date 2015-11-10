@@ -41,13 +41,15 @@ Release candidate procedure:
 1.  Tag commit to match version number in setup.py
 ```
     cd clawpack
-    git tag -a 5.0.0rc-alpha
+    git tag -a 5.0.0rc-alpha -m "Version 5.0.0rc-alpha"
     git push --tags
 ```
+Do the same in all subrepositories
+
 1.  Roll tarball and any other formats
 ```
 # brew install git-archive-all
-git-archive-all clawpack-rc-alpha.tar
+git-archive-all --prefix clawpack-5.0.0rc-alpha/ clawpack-5.0.0rc-alpha.tar
 gzip clawpack-rc-alpha.tar
 ```
 1.  Upload tarballs/binaries to GitHub
